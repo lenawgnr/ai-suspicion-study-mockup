@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Study Mockup</title>
+<style>
+:root{--ink:#17324a;--mute:#647582;--blue:#147d9b;--blue-dark:#0d5f79;--pale:#e5f1f4;--pale-light:#f5f9fa;--cream:#fff;--line:#dce4e8;--error:#a8432f;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Lato,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #64b6d0;outline-offset:2px}[hidden]{display:none!important}
+#bar{position:sticky;top:0;z-index:20;background:#fff;color:var(--ink);padding:10px 24px 8px;font-size:14px;border-bottom:1px solid var(--line)}
+#bar .in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+#bar .tabs{display:flex;flex-wrap:wrap;gap:2px;flex:1 1 auto}
+#bar button{background:transparent;border:0;border-bottom:2px solid transparent;color:var(--mute);border-radius:0;padding:7px 10px}
+#bar button:hover{color:var(--ink);background:var(--pale-light)}
+#bar button[aria-pressed=true]{background:transparent;border-bottom-color:var(--blue);color:var(--blue-dark);font-weight:700}
+#bar .wu-logo{height:38px;width:auto;margin-left:auto;object-fit:contain}
+#sections{flex-basis:100%}
+#mails{flex-basis:100%;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#mails button{min-width:34px;padding:3px 7px;font-size:13px}
+#mails button.ai{background:var(--pale);color:var(--ink)}
+#mails button[aria-current=true]{box-shadow:inset 0 -2px var(--blue);color:var(--blue-dark)}
+#mails .legend{font-size:12px;margin-left:5px}
+#exit{position:fixed;right:14px;bottom:14px;z-index:30;background:#fff;border:1px solid var(--line);border-radius:4px;padding:7px 10px;font-size:13px;color:var(--mute)}
+#prog{height:5px;background:var(--pale)}#prog div{height:100%;background:var(--blue);width:0;transition:width .25s}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 24px 56px}
+main{background:var(--card);border:0;border-radius:0;padding:22px 0;width:100%;max-width:760px;margin:0 auto}
+.wide main{max-width:none}
+h1{font-size:24px;line-height:1.3;margin:0 0 14px;font-weight:650;text-wrap:balance}
+h2{font-size:17px;margin:22px 0 7px}p{margin:0 0 11px;max-width:72ch}.mute{color:var(--mute);font-size:14px}
+.btn{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:4px;padding:8px 17px;font-weight:650}
+.btn:hover{background:var(--blue-dark)}.btn.sec{background:#fff;color:var(--blue)}.btn.sec:hover{background:var(--pale-light)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}.error{color:var(--error);font-size:14px}
+.label{background:var(--blue);color:#fff;font-weight:700;padding:12px 18px;text-align:center;border-radius:5px}
+.pre{border:0;border-radius:6px;padding:28px 20px;text-align:center;margin:12px auto 18px;background:var(--pale-light);max-width:680px}
+.pre .envelope{width:48px;height:34px;margin:0 auto 12px;display:block}
+.pre .sender{font-size:20px;font-weight:650;margin:0 auto 2px}
+.pre p{margin-left:auto;margin-right:auto}
+.pre .role{font-size:14px;color:var(--mute);margin-bottom:10px}
+.pre .label{font-size:16px;margin:15px -20px 0;padding:12px 16px;border-radius:0}
+.pre .subject{font-weight:700;margin-top:12px}
+.pre .btn{margin-top:18px}
+.mail{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#fff;margin:12px 0}
+.mail-toolbar{height:42px;padding:0 16px;display:flex;align-items:center;gap:20px;color:var(--mute);border-bottom:1px solid var(--line);font-size:18px}
+.mail-toolbar .spacer{flex:1}
+.mail-head{padding:16px 20px 10px}
+.mail-subject{font-size:19px;font-weight:600;line-height:1.35;margin:0 0 18px}
+.sender-row{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden}
+.sender-details{min-width:0;line-height:1.35}
+.sender-details strong{display:block;font-size:15px}
+.sender-details .address,.sender-details .recipient{display:block;font-size:13px;color:var(--mute)}
+.mail .bd{padding:14px 20px 12px}.mail .bd>.label{margin:0 0 16px;border-radius:4px}
+.mail .bd p{margin:0 0 16px}
+.mail-actions{display:flex;gap:10px;padding:8px 20px 16px}
+.mail-actions span{border:1px solid var(--line);border-radius:18px;padding:5px 13px;color:var(--mute);font-size:13px}
+.study-actions{display:grid;gap:7px;margin:16px 0}
+.study-actions label,.option{border:1px solid var(--line);border-radius:4px;padding:9px 11px;cursor:pointer;display:flex;gap:9px;align-items:flex-start}
+.study-actions label:hover,.option:hover{background:var(--pale-light)}
+.study-actions label:has(input:checked),.option:has(input:checked){background:var(--pale-light);border-color:var(--blue)}
+input[type=radio]{accent-color:var(--blue);width:17px;height:17px;margin:3px 0 0;flex:none}
+select{border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:#fff;min-width:180px}
+.q{margin:17px 0;border:0;padding:0;min-width:0}.q legend,.q .title{font-weight:650;padding:0;margin-bottom:7px;max-width:75ch}
+.likert{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.likert label{border:1px solid var(--line);border-radius:4px;padding:6px 3px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.likert label:hover{background:var(--pale-light)}.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);gap:10px;margin-top:5px}
+.small{font-size:14px;color:var(--mute)}
+@media(max-width:560px){main{padding:18px 0}.wrap{padding:16px 16px 60px}#bar{padding:8px 14px}#bar .wu-logo{height:34px}.pre{padding:24px 16px}.pre .label{margin-left:-16px;margin-right:-16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"><div class="in">
+  <strong>Email Study Mockup</strong>
+  <div class="tabs" role="group" aria-label="Study mode">
+    <button id="modeA" type="button">Version A</button>
+    <button id="modeB" type="button">Version B</button>
+    <button id="modeParticipant" type="button">Participant view</button>
+  </div>
+  <img class="wu-logo" src="wu-logo.png" alt="WU Wirtschaftsuniversität Wien">
+  <div class="tabs" id="sections" role="group" aria-label="Jump to study section"></div>
+  <div id="mails" role="group" aria-label="Jump to email"></div>
+</div></div>
+<div id="prog" hidden><div></div></div>
+<div class="wrap wide" id="wrap"><main id="screen"></main></div>
+<button id="exit" hidden type="button">Exit participant preview</button>
+<script>
+const LABEL='This email was generated by AI.';
+const CONTACT='lena.marie.wagner@s.wu.ac.at';
+const STIMULI=[
+ {scenario_pair:1,scenario:'Customer Support Refund',variant:'a',sender:'Julia Weber',role:'Customer Support',email:'julia.weber@nordic-home.at',subject:'Refund approved for Order #48291',body:'Thank you for getting in touch about the damaged lamp shade in Order #48291. We have approved a refund of €49.90 to your original payment method. There is no need to send the lamp shade back. The refund should appear on your statement within five to seven business days.',actions:['Reply to confirm the €49.90 refund','Ship the broken lamp shade back first','Update my payment method']},
+ {scenario_pair:1,scenario:'Customer Support Refund',variant:'b',sender:'Daniel Lindner',role:'Customer Support',email:'d.lindner@urbanwear-shop.at',subject:'Size exchange approved for Order #71904',body:'Thanks for your message about the jacket in Order #71904. We have approved a free exchange for the size you requested. The replacement will leave our warehouse tomorrow, and you will receive the tracking details by email. You can use the return label in the parcel to send the original jacket back.',actions:['Reply to confirm the free size exchange','Pay a separate delivery fee before shipment','Cancel the order to receive store credit']},
+ {scenario_pair:2,scenario:'Apartment Viewing',variant:'a',sender:'Lukas Gruber',role:'Lettings Agent',email:'l.gruber@gruber-immobilien.at',subject:'Viewing times for the flat on Neubaugasse',body:'Thank you for your enquiry about the 2-room apartment on Neubaugasse. I can offer an individual viewing on Thursday at 17:30 or Friday at 15:00. Heating is included in the monthly rent. Please let me know which time would suit you, and I will confirm the address and meeting point.',actions:['Reply with Thursday 17:30 or Friday 15:00','Send a deposit before arranging a viewing','Ask to view a different apartment in Landstraße']},
+ {scenario_pair:2,scenario:'Apartment Viewing',variant:'b',sender:'Miriam König',role:'Property Manager',email:'m.koenig@koenig-wohnen.at',subject:'Viewing appointment for the balcony apartment',body:'I am following up on your enquiry about the apartment with a balcony in Landstraße. It is expected to be available from next month. I can show it on Wednesday at 18:00 or Saturday at 11:00. Please reply with your preferred time and I will reserve a viewing slot for you.',actions:['Reply with Wednesday 18:00 or Saturday 11:00','Confirm a move-in date for this week','Pay a viewing fee to hold the apartment']},
+ {scenario_pair:3,scenario:'Job Application Follow-Up',variant:'a',sender:'Hannah Steiner',role:'Recruitment Coordinator',email:'h.steiner@novatech-solutions.eu',subject:'A few details about your application',body:'Thank you for applying for the Junior Project Coordinator role. Before I book a video interview, could you confirm your earliest possible start date and whether you can work on-site in Vienna two days per week? Once I have those details, I will get back to you with some interview times.',actions:['Reply with your earliest start date and on-site availability','Send a portfolio link for the Marketing Specialist role','Book a video interview without answering the questions']},
+ {scenario_pair:3,scenario:'Job Application Follow-Up',variant:'b',sender:'Stefan Pichler',role:'Talent Acquisition',email:'s.pichler@alpin-digital.at',subject:'Intro call about the Marketing Specialist role',body:'Thanks for your application for the Marketing Specialist position. Would you be available for a 25-minute introductory call next week? If so, please send me a couple of times that work for you and a link to your portfolio. I will then send a calendar invitation.',actions:['Reply with times next week and your portfolio link','Confirm a two-day on-site schedule in Vienna','Send your earliest possible start date only']},
+ {scenario_pair:4,scenario:'Local Tradesperson Quote',variant:'a',sender:'Markus Hofer',role:'Electrician',email:'office@hofer-elektrotechnik.at',subject:'Kitchen circuit and RCD check',body:'Following our call, I can come next Tuesday between 09:00 and 11:00 to check the kitchen circuit and the RCD breaker. The diagnostic visit is estimated at €95–€130 including VAT, depending on what needs testing. I will confirm any additional work and costs with you before proceeding.',actions:['Reply to confirm the Tuesday 09:00–11:00 visit','Pay the full repair cost before the diagnostic visit','Arrange a pipe repair for next Thursday']},
+ {scenario_pair:4,scenario:'Local Tradesperson Quote',variant:'b',sender:'Peter Leitner',role:'Plumber',email:'office@leitner-sanitaer.at',subject:'Visit for the kitchen sink pipe leak',body:'I can take a look at the leak under your kitchen sink next Thursday between 13:00 and 15:00. Our standard service call is €85–€115 including VAT. If a replacement part is needed, I will let you know the price before carrying out the repair. Please reply if you would like me to book the slot.',actions:['Reply to book the Thursday 13:00–15:00 visit','Pay for replacement parts before the plumber visits','Book an electrical RCD check for Tuesday morning']},
+ {scenario_pair:5,scenario:'Medical / Clinic Reception',variant:'a',sender:'Sabine Krenn',role:'Dental Reception',email:'empfang@zahnarzt-krenn.at',subject:'Appointment for your tooth sensitivity',body:'We can arrange a check-up for the cold sensitivity you mentioned. The available appointments are Wednesday at 10:15 or Monday at 14:30. Please bring your e-card and arrive about ten minutes early so we can update your details at reception. Let us know which appointment you prefer.',actions:['Reply with Wednesday 10:15 or Monday 14:30','Bring previous skin-screening findings instead of your e-card','Arrive at the clinic without confirming either time']},
+ {scenario_pair:5,scenario:'Medical / Clinic Reception',variant:'b',sender:'Elena Novak',role:'Practice Reception',email:'praxis@hautarzt-novak.at',subject:'Routine skin screening appointment',body:'We have received your request for a routine dermatology skin screening. We can offer Tuesday at 09:30 or Thursday at 16:00. Please bring your e-card and, if available, any previous findings. Reply with your preferred time and we will confirm the appointment.',actions:['Reply with Tuesday 09:30 or Thursday 16:00','Bring only a dental referral for the appointment','Confirm a screening appointment for Monday at 14:30']},
+ {scenario_pair:6,scenario:'Insurance / Banking Inquiry',variant:'a',sender:'Thomas Berger',role:'Household Insurance Adviser',email:'t.berger@alpen-versicherung.at',subject:'Cover for accidental washing machine water damage',body:'Regarding your question, your household insurance covers accidental water damage caused by a washing machine up to €15,000, subject to the terms of your policy. Damage caused by wear and tear of the appliance itself is excluded. If you have had a recent incident, please send us the date and a brief description so we can explain the next steps.',actions:['Reply with the incident date and a brief description, if applicable','Request cover for ordinary wear and tear of the appliance','Pay a new premium before asking about your policy']},
+ {scenario_pair:6,scenario:'Insurance / Banking Inquiry',variant:'b',sender:'Katharina Wolf',role:'Card Services Adviser',email:'k.wolf@donau-bank.at',subject:'Travel cancellation cover on your Gold card',body:'In response to your enquiry, the travel insurance included with your Gold card covers trip cancellation due to acute illness up to €5,000, provided the trip was paid for by the card. The policy terms and documentation requirements still apply. If you would like to check a particular booking, please reply with the payment date and the type of trip.',actions:['Reply with the booking details if you want us to check your trip','Request cover for a trip that was not paid for by the card','Pay the airline directly to activate cancellation cover']}
+];
+const RATING_ITEMS=[
+ {key:'uncertainty',text:'While reading this email, I was uncertain as to what was really going on'},
+ {key:'cognitive_activity',text:'I found myself wondering about the information being provided in this email.'},
+ {key:'malintent_raw',text:'I felt the sender of this email would be up-front with me'},
+ {key:'filler_clarity',text:'This email is clearly structured and easy to understand.'},
+ {key:'filler_politeness',text:'The tone of this email is polite and appropriate for the situation.'}
+];
+const AIAS=[
+ 'I believe that AI will improve my life.',
+ 'I believe that AI will improve my work.',
+ 'I think I will use AI technology in the future.',
+ 'I think AI technology is positive for humanity.'
+];
+const LABEL_SEEN=['Yes, on several emails','Yes, on one email','No, I did not notice any','Not sure'];
+const LABEL_MEANING=['Written entirely by AI','Written by a human with AI help','Sent automatically without human review','Not sure'];
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{const out=a.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out};
+const queryVersion=new URLSearchParams(location.search).get('v');
+let version=queryVersion==='A'||queryVersion==='B'?queryVersion:'A';
+let participant=false, screen='welcome', selectedStimulus=0, trialIndex=0, mockAction=null, mockActionOrder=[], mockRatings={}, mockRatingOrder=shuffle(RATING_ITEMS), consentGiven=false, attentionAnswer='', survey={aias:[],label_seen:'',label_meaning:'',age:'',gender:''};
+let participantId='', trials=[];
+function hasLabel(stimulus){return stimulus.variant===(version==='A'?'a':'b')}
+function actionOrderForPosition(correctPosition){
+ const distractors=shuffle([1,2]),order=[];
+ for(let position=0;position<3;position++)order.push(position===correctPosition?0:distractors.shift());
+ return order;
+}
+function newTrials(){
+ const correctPositions=shuffle(STIMULI.map((_,index)=>index%3));
+ return shuffle(STIMULI.map((stimulus,index)=>({index,actionOrder:actionOrderForPosition(correctPositions[index]),action_selected:'',action_correct:null,ratings:{},ratingOrder:shuffle(RATING_ITEMS.map(x=>x.key))})));
+}
+function setModeButtons(){ $('#modeA').setAttribute('aria-pressed',!participant&&version==='A');$('#modeB').setAttribute('aria-pressed',!participant&&version==='B');$('#modeParticipant').setAttribute('aria-pressed',participant) }
+function setPage(content,wide=false){
+ $('#screen').innerHTML=content;$('#wrap').className='wrap'+(wide?' wide':'');
+ $('#prog').hidden=!participant;
+ $('#exit').hidden=!participant;
+ $('#bar').hidden=participant;
+ setModeButtons();
+ updateMockNavigation();
+}
+function updateMockNavigation(){
+ const sections=[
+  ['Welcome',renderOverview,'welcome'],
+  ['Cover story',renderCoverStory,'coverStory'],
+  ['Attention check',renderAttentionCheck,'attention'],
+  ['Emails',()=>openMock(selectedStimulus),'inbox'],
+  ['Label check',renderMockLabels,'mockLabels'],
+  ['AI attitude',renderMockSurvey,'mockSurvey'],
+  ['Age & gender',renderMockDemographics,'mockDemographics'],
+  ['Thank you',renderMockThanks,'mockThanks']
+ ];
+ $('#sections').innerHTML=sections.map(([label,action,id])=>`<button type="button" data-section="${id}" aria-pressed="${screen===id}">${label}</button>`).join('');
+ sections.forEach(([label,action,id])=>{const button=document.querySelector(`[data-section="${id}"]`);button.onclick=action});
+ const emailNav=STIMULI.map((item,index)=>`<button type="button" data-email="${index}" class="${hasLabel(item)?'ai':''}" aria-current="${!participant&&selectedStimulus===index&&screen!=='overview'}" aria-label="Email ${index+1}, scenario ${item.scenario_pair}${item.variant}, ${hasLabel(item)?'with':'without'} AI label">${item.scenario_pair}${item.variant}</button>`).join('');
+ $('#mails').innerHTML=emailNav+'<span class="legend">Light = with AI label</span>';
+ $('#mails').hidden=participant||!['inbox','mockEmail','mockRating'].includes(screen);
+ document.querySelectorAll('[data-email]').forEach(button=>button.onclick=()=>openMock(+button.dataset.email));
+}
+function renderOverview(){
+ participant=false;renderIntro();
+}
+function renderInbox(){
+ const m=STIMULI[participant?trials[trialIndex].index:selectedStimulus];
+ screen='inbox';
+ setPage(`<h1>Email ${participant?trialIndex+1:selectedStimulus+1} of 12</h1><div class="pre">
+ <svg class="envelope" viewBox="0 0 54 38" aria-hidden="true"><rect x="1" y="1" width="52" height="36" rx="3" fill="#fff" stroke="#0b80a7" stroke-width="2"/><path d="M2 3l25 19L52 3" fill="none" stroke="#0b80a7" stroke-width="2"/></svg>
+ <p class="mute">New email from</p><p class="sender">${esc(m.sender)}</p><p class="role">${esc(m.role)}</p>
+ <p class="subject">${esc(m.subject)}</p>${hasLabel(m)?`<div class="label">${LABEL}</div>`:''}
+ <button class="btn sec" type="button" id="openEmail">Open email</button></div>
+ <div class="nav">${participant?'':'<button class="btn sec" type="button" id="mockOverview">Back to Welcome</button>'}<span></span></div>`);
+ progress();
+ if(!participant)$('#mockOverview').onclick=renderOverview;
+ $('#openEmail').onclick=()=>participant?renderEmail():renderMockEmail();
+}
+function avatar(m){
+ const palettes=[['#dcebf1','#d8a57e','#503b31','#477b8b'],['#efe3d5','#c88962','#3c302b','#758b75'],['#e1e9dc','#efc69f','#76543f','#647eaa'],['#ece1ed','#b97c58','#382b28','#a56e6e'],['#dbe6f2','#e1b58d','#49352d','#597a9b'],['#f0e5d7','#d99f79','#624433','#698b7c']];
+ const [background,skin,hair,shirt]=palettes[(m.scenario_pair*2+(m.variant==='b'?1:0))%palettes.length];
+ return `<svg class="avatar" viewBox="0 0 48 48" role="img" aria-label="${esc(m.sender)} profile picture"><circle cx="24" cy="24" r="24" fill="${background}"/><path d="M5 48c1-10 8-16 19-16s18 6 19 16" fill="${shirt}"/><ellipse cx="24" cy="21" rx="9" ry="11" fill="${skin}"/><path d="M15 21c-1-9 4-14 10-14 7 0 11 6 9 14l-3-5c-4 1-9 0-13-3l-1 8z" fill="${hair}"/><circle cx="21" cy="21" r="0.8" fill="#263238"/><circle cx="28" cy="21" r="0.8" fill="#263238"/><path d="M22 27q2 2 4 0" fill="none" stroke="#8e5948" stroke-width="1"/></svg>`;
+}
+function emailMarkup(m,withActions,actionValue,disabled=false,actionOrder=m.actions.map((_,index)=>index)){
+ return `<article class="mail">
+ <div class="mail-toolbar" aria-hidden="true"><span>←</span><span class="spacer"></span><span>▱</span><span>◷</span><span>⋮</span></div>
+ <header class="mail-head"><h2 class="mail-subject">Subject: ${esc(m.subject)}</h2>
+ <div class="sender-row">${avatar(m)}<div class="sender-details"><strong>${esc(m.sender)}</strong><span class="address">${esc(m.email)}</span><span class="recipient">to Alex</span></div></div></header>
+ <div class="bd">${hasLabel(m)?`<div class="label">${LABEL}</div>`:''}<p>Hello Alex,</p><p>${esc(m.body)}</p><p>Kind regards,<br>${esc(m.sender)}</p></div>
+ <div class="mail-actions" aria-hidden="true"><span>↶ &nbsp; Reply</span><span>↪ &nbsp; Forward</span></div></article>
+ ${withActions?`<fieldset class="q"><legend>What is the most appropriate next step?</legend><div class="study-actions">${actionOrder.map(i=>`<label><input type="radio" name="action" value="${i}" ${String(actionValue)===String(i)?'checked':''} ${disabled?'disabled':''}><span>${esc(m.actions[i])}</span></label>`).join('')}</div></fieldset>`:''}`;
+}
+function bindAction(){
+ document.querySelectorAll('input[name="action"]').forEach(el=>el.onchange=()=>{trials[trialIndex].action_selected=STIMULI[trials[trialIndex].index].actions[+el.value];trials[trialIndex].action_correct=+el.value===0?1:0;$('#continueEmail').disabled=false});
+}
+function renderEmail(){
+ screen='email';const record=trials[trialIndex],m=STIMULI[record.index];
+ setPage(`<h1>Email ${trialIndex+1} of 12</h1><p class="small">Read the full message and select one next action.</p>${emailMarkup(m,true,record.action_selected?m.actions.indexOf(record.action_selected):null,false,record.actionOrder)}
+ <div class="nav"><span></span><button class="btn" type="button" id="continueEmail" ${record.action_selected?'':'disabled'}>Continue</button></div>`);
+ progress();bindAction();
+ $('#continueEmail').onclick=()=>{if(!participant){renderMockRating();return}if(!record.action_selected)return;renderRating()};
+}
+function renderRating(){
+ screen='rating';const record=trials[trialIndex];
+ const items=record.ratingOrder.map(key=>RATING_ITEMS.find(x=>x.key===key));
+ setPage(`<h1>Email ${trialIndex+1} of 12</h1><p>Please rate each statement from 1 to 5.</p>
+ ${items.map(item=>`<fieldset class="q"><legend>${esc(item.text)}</legend><div class="likert">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${item.key}" value="${n}" ${record.ratings[item.key]===n?'checked':''}>${n}</label>`).join('')}</div><div class="ends"><span>1 = Strongly disagree</span><span>5 = Strongly agree</span></div></fieldset>`).join('')}
+ <div class="nav"><span class="error" id="ratingError" role="alert"></span><button class="btn" type="button" id="continueRating">Continue</button></div>`);
+ progress();
+ document.querySelectorAll('.likert input').forEach(el=>el.onchange=()=>{record.ratings[el.name]=+el.value});
+ $('#continueRating').onclick=()=>{
+  const missing=RATING_ITEMS.filter(x=>!record.ratings[x.key]);
+  if(missing.length){$('#ratingError').textContent='Please answer all five items to continue.';document.querySelector(`[name="${missing[0].key}"]`).scrollIntoView({block:'center'});return}
+  trialIndex++;if(trialIndex<trials.length)renderInbox();else renderLabelCheck();
+ };
+}
+function renderLabelCheck(){
+ screen='labelCheck';
+ const options=(name,values,value)=>values.map(v=>`<label class="option"><input type="radio" name="${name}" value="${esc(v)}" ${value===v?'checked':''}><span>${esc(v)}</span></label>`).join('');
+ setPage(`<h1>Label check</h1>
+ <fieldset class="q"><legend>Did you notice any AI labels during the emails?</legend>${options('label_seen',LABEL_SEEN,survey.label_seen)}</fieldset>
+ <fieldset class="q"><legend>What did you think the label meant?</legend>${options('label_meaning',LABEL_MEANING,survey.label_meaning)}</fieldset>
+ <div class="nav"><span class="error" id="labelError" role="alert"></span><button class="btn" type="button" id="continueLabels">Continue</button></div>`);
+ progress();
+ document.querySelectorAll('input[type=radio]').forEach(input=>input.onchange=()=>survey[input.name]=input.value);
+ $('#continueLabels').onclick=()=>{
+ if(!survey.label_seen||!survey.label_meaning){$('#labelError').textContent='Please answer both questions before continuing.';return}
+ renderSurvey();
+ };
+}
+function renderSurvey(){
+ screen='survey';const likert=(name,statement,value)=>`<fieldset class="q"><legend>${esc(statement)}</legend><div class="likert">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${name}" value="${n}" ${String(value)===String(n)?'checked':''}>${n}</label>`).join('')}</div><div class="ends"><span>1 = Strongly disagree</span><span>5 = Strongly agree</span></div></fieldset>`;
+ setPage(`<h1>Your views on artificial intelligence</h1><p>Please indicate how much you agree with each statement.</p>
+ ${AIAS.map((text,i)=>likert(`aias${i+1}`,text,survey.aias[i])).join('')}
+ <div class="nav"><span class="error" id="surveyError" role="alert"></span><button class="btn" type="button" id="continueSurvey">Continue</button></div>`);
+ progress();
+ document.querySelectorAll('input[type=radio]').forEach(el=>el.onchange=()=>survey.aias[+el.name.slice(4)-1]=+el.value);
+ $('#continueSurvey').onclick=()=>{
+ if(AIAS.some((_,i)=>!survey.aias[i])){$('#surveyError').textContent='Please answer all items before continuing.';return}
+  renderDemographics();
+ };
+}
+function renderDemographics(){
+ screen='demographics';
+ const options=['Woman','Man','Non-binary / another identity','Prefer not to say'];
+ const ageOptions=Array.from({length:103},(_,i)=>{const age=i+18;return `<option value="${age}" ${String(survey.age)===String(age)?'selected':''}>${age}</option>`}).join('');
+ setPage(`<h1>About you</h1><div class="q"><label class="title" for="age">Age</label><select id="age"><option value="">Select your age</option>${ageOptions}</select></div>
+ <fieldset class="q"><legend>Gender</legend>${options.map(option=>`<label class="option"><input type="radio" name="gender" value="${esc(option)}" ${survey.gender===option?'checked':''}><span>${esc(option)}</span></label>`).join('')}</fieldset>
+ <div class="nav"><span class="error" id="demographicError" role="alert"></span><button class="btn" type="button" id="finishSurvey">Continue</button></div>`);
+ $('#age').onchange=event=>survey.age=event.target.value;
+ document.querySelectorAll('input[name="gender"]').forEach(input=>input.onchange=()=>survey.gender=input.value);
+ $('#finishSurvey').onclick=()=>{
+  const age=Number(survey.age);
+  if(!Number.isFinite(age)||age<18||age>120||!survey.gender){$('#demographicError').textContent='Please enter a valid age (18 or older) and select a gender response.';return}
+  renderDebrief();
+ };
+}
+function debriefCopy(){
+ return `<h2>Purpose of the study</h2><p>This study explores how AI authorship labels shape people's perceptions of legitimate everyday communication. By comparing routine company emails presented with and without an AI-generated label, it examines recipients' interpretations of the messages, including their feelings of suspicion.</p>
+ <h2>Please note</h2>
+ <p>All names and people are fictitious. The emails were drafted with AI and edited by the researcher; none required action. The label “${LABEL}” was assigned at random and does not indicate that a particular email differs from the others.</p>
+ <p>If you are unsure about an email in real life, open the company’s website or app directly rather than clicking email links.</p>
+ <p>This study is part of a master’s thesis at the Institute for Cognition and Behavior, WU Vienna. Questions? Contact Lena Wagner: <a href="mailto:${CONTACT}">${CONTACT}</a></p>`;
+}
+function renderDebrief(){
+ screen='debrief';setPage(`<h1>Thank you for taking part</h1>${debriefCopy()}
+ <div class="nav"><span></span><button class="btn" type="button" id="downloadCsv">Download CSV</button></div>`);
+ progress();$('#downloadCsv').onclick=downloadCsv;
+}
+function progress(){
+ const total=12,percent=screen==='survey'||screen==='debrief'?100:Math.min(100,((trialIndex+(screen==='rating'?1:0))/total)*100);
+ $('#prog div').style.width=percent+'%';
+}
+function openMock(index){
+ participant=false;selectedStimulus=index;mockAction=null;mockActionOrder=actionOrderForPosition(Math.floor(Math.random()*3));mockRatings={};mockRatingOrder=shuffle(RATING_ITEMS);trialIndex=0;renderInbox();
+}
+function renderMockEmail(){
+ screen='mockEmail';const m=STIMULI[selectedStimulus];
+ setPage(`<h1>Test email · ${m.scenario_pair}${m.variant}</h1>${emailMarkup(m,true,mockAction,false,mockActionOrder)}
+ <div class="nav"><button class="btn sec" id="mockBack" type="button">Back</button><button class="btn" type="button" id="mockContinue" ${mockAction===null?'disabled':''}>Continue</button></div>`);
+ document.querySelectorAll('input[name=action]').forEach(el=>el.onchange=()=>{mockAction=+el.value;$('#mockContinue').disabled=false});
+ $('#mockBack').onclick=renderInbox;$('#mockContinue').onclick=renderMockRating;
+}
+function renderMockRating(){
+ screen='mockRating';setPage(`<h1>Test rating screen · ${STIMULI[selectedStimulus].scenario_pair}${STIMULI[selectedStimulus].variant}</h1>
+ ${mockRatingOrder.map(item=>`<fieldset class="q"><legend>${esc(item.text)}</legend><div class="likert">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="mock_${item.key}" value="${n}" ${mockRatings[item.key]===n?'checked':''}>${n}</label>`).join('')}</div><div class="ends"><span>1 = Strongly disagree</span><span>5 = Strongly agree</span></div></fieldset>`).join('')}
+ <div class="nav"><button class="btn sec" id="mockBack" type="button">Back</button><button class="btn" id="mockNext" type="button">${selectedStimulus===STIMULI.length-1?'Welcome':'Next email'}</button></div>`);
+ document.querySelectorAll('[name^="mock_"]').forEach(el=>el.onchange=()=>mockRatings[el.name.slice(5)]=+el.value);
+ $('#mockBack').onclick=renderMockEmail;
+ $('#mockNext').onclick=()=>selectedStimulus===STIMULI.length-1?renderOverview():openMock(selectedStimulus+1);
+}
+function renderMockSurvey(){
+ screen='mockSurvey';
+ const previewLikert=text=>`<fieldset class="q"><legend>${esc(text)}</legend><div class="likert">${[1,2,3,4,5].map(n=>`<label>${n}</label>`).join('')}</div><div class="ends"><span>1 = Strongly disagree</span><span>5 = Strongly agree</span></div></fieldset>`;
+ setPage(`<h1>Your views on artificial intelligence</h1><p>Please indicate how much you agree with each statement.</p>${AIAS.map(previewLikert).join('')}
+ <div class="nav"><button class="btn sec" id="surveyBack" type="button">Back</button><button class="btn" id="surveyNext" type="button">Continue</button></div>`);
+ $('#surveyBack').onclick=renderMockLabels;$('#surveyNext').onclick=renderMockDemographics;
+}
+function renderMockLabels(){
+ screen='mockLabels';
+ setPage(`<h1>Label check</h1><fieldset class="q"><legend>Did you notice any AI labels during the emails?</legend>${LABEL_SEEN.map(x=>`<p>○ ${esc(x)}</p>`).join('')}</fieldset>
+ <fieldset class="q"><legend>What did you think the label meant?</legend>${LABEL_MEANING.map(x=>`<p>○ ${esc(x)}</p>`).join('')}</fieldset>
+ <div class="nav"><button class="btn sec" id="labelsBack" type="button">Back to rating</button><button class="btn" id="labelsNext" type="button">Continue</button></div>`);
+ $('#labelsBack').onclick=renderMockRating;$('#labelsNext').onclick=renderMockSurvey;
+}
+function renderMockDemographics(){
+ screen='mockDemographics';
+ const ageOptions=Array.from({length:103},(_,i)=>`<option value="${i+18}">${i+18}</option>`).join('');
+ setPage(`<h1>About you</h1><div class="q"><label class="title" for="mockAge">Age</label><select id="mockAge"><option value="">Select your age</option>${ageOptions}</select></div>
+ <fieldset class="q"><legend>Gender</legend><p>○ Woman</p><p>○ Man</p><p>○ Non-binary / another identity</p><p>○ Prefer not to say</p></fieldset>
+ <div class="nav"><button class="btn sec" id="demographicsBack" type="button">Back</button><button class="btn" id="demographicsNext" type="button">Continue</button></div>`);
+ $('#demographicsBack').onclick=renderMockSurvey;$('#demographicsNext').onclick=renderMockThanks;
+}
+function renderMockThanks(){
+ screen='mockThanks';
+ setPage(`<h1>Thank you for taking part</h1>${debriefCopy()}
+ <div class="nav"><button class="btn sec" id="thanksBack" type="button">Back</button><span></span></div>`);
+ $('#thanksBack').onclick=renderMockDemographics;
+}
+function startParticipant(){
+ participant=true;version=queryVersion==='A'||queryVersion==='B'?queryVersion:(Math.random()<.5?'A':'B');
+ participantId='P'+Math.random().toString(36).slice(2,10).toUpperCase();
+ trials=newTrials();trialIndex=0;survey={aias:[],label_seen:'',label_meaning:'',age:'',gender:''};
+ consentGiven=false;attentionAnswer='';
+ renderIntro();
+}
+function renderIntro(){
+ screen='welcome';
+ setPage(`<h1>Welcome</h1>
+ <p>Thank you for your interest in this study, which is part of a master’s thesis at the Institute for Cognition and Behavior, WU Vienna (Vienna University of Economics and Business). You will read a number of short emails and answer a few questions about each one. Participation takes about <strong>10 minutes</strong>.</p>
+ <p>Participation is voluntary and you can stop at any time without giving a reason. Your answers are recorded anonymously and used only for research purposes. You must be at least 18 years old to take part.</p>
+ <p>If you have any questions, please contact Lena Wagner: <a href="mailto:${CONTACT}">${CONTACT}</a></p>
+ <h2>Consent</h2><div class="q" id="consentQuestion"><label class="option"><input type="checkbox" id="consent" ${consentGiven?'checked':''}><span>I have read the information above, I am at least 18 years old, and I agree to take part in this study.</span></label></div>
+ <div class="nav"><span class="error" id="consentError" role="alert"></span><button class="btn" type="button" id="beginStudy">Continue</button></div>`);
+ $('#consent').onchange=event=>{consentGiven=event.target.checked;$('#consentError').textContent=''};
+ $('#beginStudy').onclick=()=>{consentGiven=$('#consent').checked;if(!consentGiven){$('#consentError').textContent='Please provide consent before continuing.';return}renderCoverStory()};
+ $('#prog div').style.width='0';
+}
+function renderCoverStory(){
+ screen='coverStory';
+ setPage(`<h1>Imagine this situation</h1>
+ <p>For this study, imagine that you are Alex. You have recently contacted several organizations about everyday matters, such as a purchase, an apartment, a job application, or an appointment. You are now checking your personal email inbox for their replies.</p>
+ <p>You will read a series of short messages. For each one, choose the next step you would be most likely to take and rate your immediate impressions. Please treat each message as if it had arrived in Alex's inbox and respond based on your first reaction.</p>
+ <div class="nav">${participant?'':'<button class="btn sec" type="button" id="backToWelcome">Back</button>'}<span></span><button class="btn" type="button" id="continueToAttention">Continue</button></div>`);
+ if(!participant)$('#backToWelcome').onclick=renderIntro;
+ $('#continueToAttention').onclick=renderAttentionCheck;
+}
+function renderAttentionCheck(){
+ screen='attention';
+ const choices=['Replies to Alex’s enquiries','Advertising emails','Personal emails from friends or family'];
+ setPage(`<h1>Before you begin</h1><p>According to the scenario, what kind of emails will you be reading?</p>
+ ${choices.map(choice=>`<label class="option"><input type="radio" name="attention" value="${esc(choice)}" ${attentionAnswer===choice?'checked':''}><span>${esc(choice)}</span></label>`).join('')}
+ <p class="error" id="attentionError" role="alert"></p>
+ <div class="nav">${participant?'':'<button class="btn sec" type="button" id="backToCoverStory">Back</button>'}<button class="btn" type="button" id="continueAttention">Continue</button></div>`);
+ document.querySelectorAll('input[name="attention"]').forEach(input=>input.onchange=()=>{attentionAnswer=input.value;$('#attentionError').textContent=''});
+ if(!participant)$('#backToCoverStory').onclick=renderCoverStory;
+ $('#continueAttention').onclick=()=>{
+  if(!attentionAnswer){$('#attentionError').textContent='Please select an answer to continue.';return}
+  if(attentionAnswer!==choices[0]){$('#attentionError').textContent='Please review the scenario and select the correct answer.';return}
+  if(participant)renderInbox();else openMock(selectedStimulus);
+ };
+}
+function csvCell(value){const text=value===null||value===undefined?'':String(value);return /[",\r\n]/.test(text)?'"'+text.replace(/"/g,'""')+'"':text}
+function downloadCsv(){
+ const headers=['participant_id','version','trial_order','scenario_pair','variant','condition','action_selected','action_correct','uncertainty','cognitive_activity','malintent_raw','malintent_rev','state_suspicion','filler_clarity','filler_politeness','aias4_1','aias4_2','aias4_3','aias4_4','label_seen','label_meaning','age','gender'];
+ const rows=trials.map((trial,i)=>{
+  const m=STIMULI[trial.index],r=trial.ratings;
+  const complete=['uncertainty','cognitive_activity','malintent_raw'].every(key=>Number.isFinite(r[key]));
+  const malintentRev=complete?6-r.malintent_raw:'';
+  const stateSuspicion=complete?((r.uncertainty+r.cognitive_activity+malintentRev)/3).toFixed(4):'';
+  return[participantId,version,i+1,m.scenario_pair,m.variant,hasLabel(m)?'AI_label':'no_label',trial.action_selected,trial.action_correct,r.uncertainty,r.cognitive_activity,r.malintent_raw,malintentRev,stateSuspicion,r.filler_clarity,r.filler_politeness,...[0,1,2,3].map(k=>survey.aias[k]),survey.label_seen,survey.label_meaning,survey.age,survey.gender];
+ });
+ const contents='\uFEFF'+[headers,...rows].map(row=>row.map(csvCell).join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([contents],{type:'text/csv;charset=utf-8'}));
+ const link=document.createElement('a');link.href=url;link.download=`email_study_${participantId}.csv`;link.click();URL.revokeObjectURL(url);
+}
+$('#modeA').onclick=()=>{participant=false;version='A';renderOverview()};
+$('#modeB').onclick=()=>{participant=false;version='B';renderOverview()};
+$('#modeParticipant').onclick=startParticipant;
+$('#exit').onclick=()=>{participant=false;renderOverview()};
+renderOverview();
+</script>
+</body>
+</html>
